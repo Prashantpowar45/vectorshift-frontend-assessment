@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f5f8;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* ---------- Toolbar ---------- */
+.pipeline-toolbar {
+  padding: 16px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e6ec;
+}
+
+.pipeline-toolbar__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1c2536;
+  margin-bottom: 12px;
+}
+
+.pipeline-toolbar__nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.draggable-node {
+  cursor: grab;
+  min-width: 92px;
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #4f5b93;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1);
+  user-select: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.draggable-node:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(16, 24, 40, 0.18);
+}
+
+.draggable-node--input       { background: #2f9e6b; }
+.draggable-node--output      { background: #c0392b; }
+.draggable-node--llm         { background: #6b4fbb; }
+.draggable-node--text        { background: #1f7a99; }
+.draggable-node--math        { background: #b8860b; }
+.draggable-node--filter      { background: #0e7c7b; }
+.draggable-node--delay       { background: #8a5a2b; }
+.draggable-node--conditional { background: #a13d8f; }
+.draggable-node--note        { background: #5f6b7a; }
+
+/* ---------- Canvas ---------- */
+.pipeline-canvas {
+  width: 100%;
+  height: 75vh;
+  background: #f4f5f8;
+}
+
+/* ---------- Submit bar ---------- */
+.submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #ffffff;
+  border-top: 1px solid #e4e6ec;
+}
+
+.submit-button {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 8px;
+  background: #4f5b93;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #3f4a7c;
+  transform: translateY(-1px);
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
