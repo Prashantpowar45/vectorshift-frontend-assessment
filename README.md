@@ -1,70 +1,43 @@
-# Getting Started with Create React App
+A drag-and-drop pipeline builder (React + reactflow) with a FastAPI backend that validates the pipeline is a DAG.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+What's implemented
 
-## Available Scripts
+Part 1 — Node Abstraction frontend/src/nodes/BaseNode.js is a single shared component driven by a spec object (title, category, inputs, outputs, fields). Every node — Input, Output, LLM, and 5 new ones (Math, Filter, Delay, Conditional, Note) — is a small file that just describes itself.
 
-In the project directory, you can run:
+Part 2 — Styling frontend/src/nodes/BaseNode.css gives every node a consistent card look with a per-category accent color; frontend/src/index.css restyles the toolbar, draggable node chips, canvas, and submit bar to match.
 
-### `npm start`
+Part 3 — Text Node Logic frontend/src/nodes/textNode.js:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The node's width/height grow as you type.
+Typing {{ variableName }} creates a new target Handle on the left edge of the node for each unique variable name.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Part 4 — Backend Integration
 
-### `npm test`
+frontend/src/submit.js sends { nodes, edges } to POST /pipelines/parse.
+backend/main.py returns { num_nodes, num_edges, is_dag }, computing is_dag via a DFS cycle check (white/gray/black coloring).
+Result is shown in an alert after clicking Submit.
+Running it
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Backend
 
-### `npm run build`
+bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Runs on http://localhost:8000
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Frontend (in a separate terminal)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+bash
+cd frontend
+npm i
+npm start
 
-### `npm run eject`
+Runs on http://localhost:3000 and opens automatically.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Start the backend first — the Submit button calls http://localhost:8000/pipelines/parse directly.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Notes
+zustand is used for state management (frontend/src/store.js) — it was already imported in the starter code but missing from package.json; added it as a dependency.
+See SOLUTION_NOTES.md for a more detailed breakdown of each part.
